@@ -1,36 +1,125 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FarmersMarket
+
+A Next.js web application that connects local farmers with customers through an interactive map interface.
+
+## Features
+
+### For Sellers
+- Create a seller account with business information
+- Set your location on a map (using geolocation or manual coordinates)
+- Manage your product inventory with prices and descriptions
+- Update your business profile and location anytime
+- Mark products as in-stock or out-of-stock
+
+### For Customers
+- Browse all sellers on an interactive map
+- Click on map markers to view seller details and products
+- See product listings with prices and availability
+- Find local farmers and fresh produce near you
+
+## Tech Stack
+
+- **Framework**: Next.js 16 with App Router
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Database**: SQLite with Prisma ORM
+- **Authentication**: NextAuth.js v5 (beta)
+- **Maps**: React Leaflet with OpenStreetMap
+- **Password Hashing**: bcryptjs
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ and npm
+
+### Installation
+
+1. Clone the repository
+2. Install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Set up the database:
+```bash
+npx prisma generate
+npx prisma migrate dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+4. Create a `.env` file in the root directory:
+```env
+DATABASE_URL="file:./dev.db"
+AUTH_SECRET="your-secret-key-change-this-in-production"
+NEXTAUTH_URL="http://localhost:3000"
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+5. Run the development server:
+```bash
+npm run dev
+```
 
-## Learn More
+6. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-To learn more about Next.js, take a look at the following resources:
+## Usage
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Registering as a Seller
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Click "Register" in the top navigation
+2. Fill out your personal information
+3. Select "Seller" as your account type
+4. Enter your business details (name, description, address)
+5. Use "Use My Location" button or manually enter coordinates
+6. Complete registration
 
-## Deploy on Vercel
+### Adding Products (Sellers)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Log in to your seller account
+2. Navigate to "My Dashboard"
+3. Click "Add Product"
+4. Fill in product details (name, price, unit, category, description)
+5. Save the product
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Browsing as a Customer
+
+1. Visit the home page
+2. View the interactive map showing all seller locations
+3. Click on a map marker to see seller details
+4. Browse available products in the sidebar
+
+## Database Schema
+
+- **User**: Stores user accounts with email, password, and role (CUSTOMER/SELLER)
+- **Seller**: Extended profile for sellers with business info and location
+- **Product**: Product listings linked to sellers
+
+## Development
+
+### Running Database Migrations
+
+```bash
+npx prisma migrate dev --name migration_name
+```
+
+### Generating Prisma Client
+
+```bash
+npx prisma generate
+```
+
+### Database Studio
+
+To view and edit your database:
+```bash
+npx prisma studio
+```
+
+## Future Enhancements
+
+- Image upload for products
+- Search and filter functionality
+- Shopping cart and order management
+- Reviews and ratings
+- Email notifications
+- Payment integration
+- Advanced map filtering
